@@ -10,22 +10,22 @@
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=JetBrains+Mono:wght@600;800&family=Jua&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #FBF5EB;
-    --bg-warm: #F4E8D6;
+    --bg: #FFF9F2;
+    --bg-warm: #FFEFE0;
     --surface: #FFFFFF;
-    --surface-soft: #FDF9F3;
-    --ink: #2A1D15;
-    --ink-2: #614E41;
-    --ink-3: #927E6F;
-    --line: #E8D9C5;
-    --accent: #C25E24;
-    --accent-dark: #9B4616;
-    --accent-soft: #FCEBDF;
-    --gold: #D9953B;
+    --surface-soft: #FFFBF7;
+    --ink: #33221A;
+    --ink-2: #6B5246;
+    --ink-3: #9C8274;
+    --line: #F2DFC9;
+    --accent: #E06A3B;
+    --accent-dark: #B54B20;
+    --accent-soft: #FFEBE0;
+    --gold: #F2A950;
     --green: #3E6B4E;
     --green-soft: #E6F2EA;
-    --espresso: #2D1F17;
-    --shadow: 0 6px 20px rgba(42, 29, 21, 0.06);
+    --espresso: #733F2E;
+    --shadow: 0 6px 20px rgba(224, 106, 59, 0.08);
   }
 
   * { box-sizing: border-box; }
@@ -33,8 +33,8 @@
     margin: 0;
     padding: 0;
     background:
-      radial-gradient(900px 420px at 15% -5%, #FFFDF9 0%, transparent 65%),
-      radial-gradient(700px 380px at 90% 10%, #F5E5CE 0%, transparent 60%),
+      radial-gradient(900px 440px at 15% -5%, #FFFFFF 0%, transparent 65%),
+      radial-gradient(760px 400px at 90% 8%, #FFE8D1 0%, transparent 60%),
       var(--bg);
     color: var(--ink);
     font-family: 'Gowun Dodum', Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
@@ -57,7 +57,7 @@
     position: sticky;
     top: 0;
     z-index: 30;
-    background: rgba(251, 245, 235, 0.9);
+    background: rgba(255, 249, 242, 0.92);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--line);
   }
@@ -576,10 +576,119 @@
   }
   .reg-card {
     background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 15px;
+    border: 1.5px solid var(--line);
+    border-radius: 16px;
     padding: 14px 15px;
     box-shadow: var(--shadow);
+    text-align: left;
+    width: 100%;
+    cursor: pointer;
+    font-family: inherit;
+    color: inherit;
+    transition: transform 0.12s ease, border-color 0.15s ease;
+  }
+  .reg-card:hover, .reg-card:active {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+  .reg-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--accent-dark);
+    background: var(--accent-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  /* Modal for 5 Signature Breads */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(51, 34, 26, 0.52);
+    backdrop-filter: blur(4px);
+    z-index: 60;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 12px;
+  }
+  @media (min-width: 680px) {
+    .modal-backdrop { align-items: center; }
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-sheet {
+    width: 100%;
+    max-width: 640px;
+    max-height: 86vh;
+    overflow-y: auto;
+    background: var(--surface);
+    border-radius: 22px;
+    border: 1px solid var(--line);
+    padding: 18px 16px calc(20px + env(safe-area-inset-bottom));
+    box-shadow: 0 18px 48px rgba(42, 29, 21, 0.25);
+  }
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  .modal-close {
+    min-width: 38px;
+    height: 38px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--ink);
+  }
+  .bread5-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .bread5-row {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    gap: 12px;
+    align-items: center;
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 9px;
+  }
+  .bread5-row img {
+    width: 92px;
+    height: 82px;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+  }
+  .bread5-name {
+    font-family: 'Jua', Jua, sans-serif;
+    font-size: 16px;
+    color: var(--ink);
+  }
+  .bread5-price {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--accent-dark);
+    margin: 2px 0;
+  }
+  .bread5-desc {
+    font-size: 12.5px;
+    color: var(--ink-2);
+    line-height: 1.4;
   }
   .reg-top {
     display: flex;
@@ -856,6 +965,21 @@
     <a href="#cartBox">주문서 보기 →</a>
   </div>
 
+  <div class="modal-backdrop" id="bakeryModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <span class="reg-city" id="modalCity">서울</span>
+          <h2 id="modalTitle" style="margin:6px 0 2px;font-size:22px">빵집 이름</h2>
+          <div id="modalSub" style="font-size:13px;color:var(--ink-2)"></div>
+        </div>
+        <button class="modal-close" id="modalClose" aria-label="닫기">✕</button>
+      </div>
+      <div style="font-size:13px;font-weight:700;color:var(--accent-dark);margin-bottom:10px">🥐 이 지점의 유명한 대표 빵 5가지</div>
+      <div class="bread5-list" id="modalBreads"></div>
+    </div>
+  </div>
+
 <script>
 (function() {
   const MENU = [
@@ -1038,35 +1162,203 @@
   });
 
   const REGIONAL_BAKERIES = [
-    { name: "런던베이글뮤지엄", reg: "수도권", city: "서울 안국·잠실", sig: "감자치즈·쪽파프레첼 베이글", note: "외국인·오픈런 성지 (연 938억 규모)" },
-    { name: "태극당 본점", reg: "수도권", city: "서울 중구 장충동", sig: "모나카 아이스크림·버터케이크", note: "1945년 개업 서울 대표 노포" },
-    { name: "베통 성수", reg: "수도권", city: "서울 성동구 성수", sig: "버터 소금빵", note: "평일에도 줄 서는 소금빵 명소" },
-    { name: "카페 어니언", reg: "수도권", city: "서울 성수·안국·광장", sig: "팡도르·스페셜티 커피", note: "한옥·폐공장 공간 브랜딩 대표" },
-    { name: "더티트렁크", reg: "수도권", city: "경기 파주", sig: "브런치·아메리칸 베이커리", note: "교외 대형 드라이브 카페 성지" },
-    { name: "성심당 본점·DCC", reg: "충청", city: "대전 중구·유성구", sig: "튀김소보로·부추빵·시루 케이크", note: "1956년 개업, 전국 맛집 주행 1·2위" },
-    { name: "뚜쥬루 빵돌가마마을", reg: "충청", city: "충남 천안", sig: "거북이빵·돌가마 만주", note: "체험형 빵 마을 모델로 급성장" },
-    { name: "베이커리 밤마을", reg: "충청", city: "충남 공주", sig: "공주 밤파이·밤 에끌레어", note: "지역 특산물 답례·선물 수요" },
-    { name: "테라로사", reg: "강원", city: "강원 강릉·경주·성수", sig: "핸드드립·브릭 바움쿠헨", note: "지역 특화 직영 대형 로스터리 카페" },
-    { name: "카페 감자밭", reg: "강원", city: "강원 춘천", sig: "오리지널 감자빵", note: "강원 감자를 굿즈·택배화한 성공 사례" },
-    { name: "이성당 본점", reg: "영호남제주", city: "전북 군산", sig: "단팥빵·야채빵", note: "1945년 개업 현존 최고령 빵집" },
-    { name: "맘모스베이커리", reg: "영호남제주", city: "경북 안동", sig: "크림치즈빵·유자 파운드", note: "1974년 개업, 미쉐린 그린가이드 수록" },
-    { name: "옵스 (OPS)", reg: "영호남제주", city: "부산 남천동 외", sig: "슈크림·학원전", note: "부산 대표 제과점" },
-    { name: "우무 / 블루메베이글", reg: "영호남제주", city: "제주 제주시", sig: "우뭇가사리 푸딩·베이글", note: "제주시 빵·디저트 상권 대표" }
+    {
+      name: "런던베이글뮤지엄", reg: "수도권", city: "서울 안국·잠실",
+      sig: "감자치즈·쪽파프레첼 베이글", note: "외국인·오픈런 성지 (연 938억 규모)",
+      breads: [
+        { name: "감자 치즈 베이글", price: "5,500원", img: "images/bagel-cream.jpg", desc: "포슬포슬한 감자무스와 진한 체다치즈가 꽉 찬 부동의 인기 1위" },
+        { name: "쪽파 프레첼 베이글", price: "8,500원", img: "images/pretzel.jpg", desc: "프레첼 식감의 베이글 안에 알싸한 쪽파 크림치즈가 듬뿍" },
+        { name: "브릭레인 샌드위치", price: "6,800원", img: "images/bagel-basket.jpg", desc: "고소한 참깨 베이글에 두툼한 크림치즈와 달콤한 꿀 조합" },
+        { name: "트러플 페퍼 샌드", price: "8,500원", img: "images/salt-bread.jpg", desc: "은은한 트러플 오일과 흑후추 크림치즈가 어우러진 시그니처" },
+        { name: "소금 버터 베이글", price: "4,700원", img: "images/morning-bread.jpg", desc: "쫄깃한 반죽에 버터 풍미와 짭짤한 소금이 살아있는 기본 메뉴" }
+      ]
+    },
+    {
+      name: "태극당 본점", reg: "수도권", city: "서울 중구 장충동",
+      sig: "모나카 아이스크림·버터케이크", note: "1945년 개업 서울 대표 노포",
+      breads: [
+        { name: "모나카 아이스크림", price: "3,000원", img: "images/choux.jpg", desc: "바삭한 과자 안에 70년 전통 우유 아이스크림이 가득" },
+        { name: "사라다빵", price: "6,800원", img: "images/morning-bread.jpg", desc: "부드러운 빵 속에 아삭한 채소와 감자 샐러드가 든든한 간판 메뉴" },
+        { name: "야채빵 (고로케)", price: "4,200원", img: "images/anpan.jpg", desc: "기름기 적고 담백하게 채소를 채운 추억의 간식빵" },
+        { name: "버터 케이크 (로루케익)", price: "28,000원", img: "images/brioche.jpg", desc: "고소한 서울우유 버터크림과 촉촉한 시트의 선물용 명물" },
+        { name: "단팥빵", price: "3,300원", img: "images/anpan.jpg", desc: "국내산 팥을 직접 쑤어 달지 않고 묵직한 전통 단팥빵" }
+      ]
+    },
+    {
+      name: "베통 성수", reg: "수도권", city: "서울 성동구 성수",
+      sig: "버터 소금빵", note: "평일에도 줄 서는 소금빵 명소",
+      breads: [
+        { name: "오리지널 소금빵", price: "3,900원", img: "images/salt-bread.jpg", desc: "바닥은 버터에 튀겨진 듯 바삭하고 속은 촉촉한 1등 소금빵" },
+        { name: "트러플 소금빵", price: "4,800원", img: "images/croissants.jpg", desc: "한 입 베어 물면 트러플 버터 향이 진하게 퍼지는 메뉴" },
+        { name: "무화과 소금빵", price: "4,500원", img: "images/brioche.jpg", desc: "달콤 톡톡 씹히는 무화과와 짭짤한 소금의 단짠 조화" },
+        { name: "블루베리 소금빵", price: "4,600원", img: "images/pastries.jpg", desc: "상큼한 블루베리 필링이 들어간 디저트형 소금빵" },
+        { name: "초코 소금빵", price: "4,500원", img: "images/pretzel.jpg", desc: "진한 다크 초콜릿과 고소한 버터가 어우러진 인기 품목" }
+      ]
+    },
+    {
+      name: "카페 어니언", reg: "수도권", city: "서울 성수·안국·광장",
+      sig: "팡도르·스페셜티 커피", note: "한옥·폐공장 공간 브랜딩 대표",
+      breads: [
+        { name: "슈가파우더 팡도르", price: "6,000원", img: "images/pastries.jpg", desc: "하얀 눈이 소복이 쌓인 듯 달콤하고 부드러운 어니언 대표작" },
+        { name: "아보카도 명란 바게트", price: "6,500원", img: "images/salt-bread.jpg", desc: "고소한 아보카도와 짭조름한 명란이 올라간 브런치 인기 메뉴" },
+        { name: "앙버터 스콘", price: "5,500원", img: "images/morning-bread.jpg", desc: "고메 버터와 통팥 앙금을 넉넉히 끼운 바삭한 스콘" },
+        { name: "헤이즐넛 크루아상", price: "5,800원", img: "images/croissants.jpg", desc: "고소한 견과류 크림이 가득 들어찬 겹겹이 크루아상" },
+        { name: "인절미 꽈배기 (광장)", price: "4,500원", img: "images/pretzel.jpg", desc: "광장시장점에서만 만나는 고소한 콩고물 페이스트리" }
+      ]
+    },
+    {
+      name: "더티트렁크", reg: "수도권", city: "경기 파주",
+      sig: "브런치·아메리칸 베이커리", note: "교외 대형 드라이브 카페 성지",
+      breads: [
+        { name: "더티 치즈 버거", price: "14,800원", img: "images/brioche.jpg", desc: "직접 구운 브리오슈 번에 육즙 패티와 체다치즈가 듬뿍" },
+        { name: "바질 크림치즈 크루아상", price: "6,200원", img: "images/croissants.jpg", desc: "향긋한 바질 페스토와 크림치즈가 조화로운 대형 크루아상" },
+        { name: "솔티드 카라멜 퀸아망", price: "5,800원", img: "images/pastries.jpg", desc: "캐러멜라이즈된 바삭한 겉면과 촉촉한 속살" },
+        { name: "블루베리 요거트 데니쉬", price: "6,000원", img: "images/choux.jpg", desc: "상큼한 생과일과 커스터드가 올라간 비주얼 디저트" },
+        { name: "갈릭 크림치즈 볼", price: "6,800원", img: "images/bagel-cream.jpg", desc: "달콤짭짤한 마늘 소스가 스며든 묵직한 크림치즈 브레드" }
+      ]
+    },
+    {
+      name: "성심당 본점·DCC", reg: "충청", city: "대전 중구·유성구",
+      sig: "튀김소보로·부추빵·시루 케이크", note: "1956년 개업, 전국 맛집 주행 1·2위",
+      breads: [
+        { name: "튀김소보로", price: "1,700원", img: "images/anpan.jpg", desc: "단팥빵·소보로·도넛을 하나로 합친 1980년 탄생 대한민국 대표빵" },
+        { name: "판타롱 부추빵", price: "2,000원", img: "images/morning-bread.jpg", desc: "신선한 부추와 계란·햄 속이 꽉 찬 대전 명물 간식빵" },
+        { name: "명란 바게트", price: "3,800원", img: "images/salt-bread.jpg", desc: "바삭한 바게트 속에 덕화명란 마요가 아낌없이 들어간 인기 1순위" },
+        { name: "딸기 시루 (겨울 한정)", price: "49,000원", img: "images/pastries.jpg", desc: "생딸기 한 박스가 통째로 들어간 2.3kg 압도적 가성비 케이크" },
+        { name: "보문산 메아리", price: "6,000원", img: "images/brioche.jpg", desc: "촉촉한 페스츄리 결이 둥글게 말려 있는 선물용 베스트셀러" }
+      ]
+    },
+    {
+      name: "뚜쥬루 빵돌가마마을", reg: "충청", city: "충남 천안",
+      sig: "거북이빵·돌가마 만주", note: "체험형 빵 마을 모델로 급성장",
+      breads: [
+        { name: "거북이빵 (천연효모)", price: "3,200원", img: "images/morning-bread.jpg", desc: "14시간 천연 발효해 속이 편하고 고소한 뚜쥬루 대표빵" },
+        { name: "돌가마 만주", price: "2,000원", img: "images/anpan.jpg", desc: "스페인산 화산석 돌가마에서 구워 촉촉한 국산 팥 만주" },
+        { name: "우유 팥빙수 / 단팥빵", price: "3,500원", img: "images/choux.jpg", desc: "직접 끓인 국산 팥과 천안 원유가 어우러진 시그니처" },
+        { name: "마늘 바게트", price: "5,200원", img: "images/salt-bread.jpg", desc: "돌가마 열기로 구워 겉은 바삭하고 속은 촉촉한 갈릭 브레드" },
+        { name: "통팥 슈크림", price: "3,600원", img: "images/pastries.jpg", desc: "바삭한 슈 안에 부드러운 커스터드와 통팥이 함께" }
+      ]
+    },
+    {
+      name: "베이커리 밤마을", reg: "충청", city: "충남 공주",
+      sig: "공주 밤파이·밤 에끌레어", note: "지역 특산물 답례·선물 수요",
+      breads: [
+        { name: "공주 밤 파이", price: "3,800원", img: "images/pastries.jpg", desc: "바삭한 페스츄리 안에 통공주밤이 통째로 들어간 간판 메뉴" },
+        { name: "밤 에끌레어", price: "4,500원", img: "images/choux.jpg", desc: "고소한 마롱 크림이 가득 채워진 부드러운 에끌레어" },
+        { name: "밤 크림치즈 타르트", price: "4,800원", img: "images/brioche.jpg", desc: "진한 크림치즈와 달콤한 밤 조림이 어우러진 타르트" },
+        { name: "밤 마들렌", price: "3,200원", img: "images/morning-bread.jpg", desc: "버터 풍미 가득한 촉촉한 구움과자 속 달콤한 밤 다이스" },
+        { name: "밤 식빵", price: "7,500원", img: "images/salt-bread.jpg", desc: "식빵 결 사이사이에 공주 알밤이 아낌없이 박힌 식사빵" }
+      ]
+    },
+    {
+      name: "테라로사", reg: "강원", city: "강원 강릉·경주·성수",
+      sig: "핸드드립·브릭 바움쿠헨", note: "지역 특화 직영 대형 로스터리 카페",
+      breads: [
+        { name: "레몬 치즈 케이크", price: "7,000원", img: "images/pastries.jpg", desc: "상큼한 레몬 향이 산뜻해 스페셜티 커피와 가장 잘 어울리는 케이크" },
+        { name: "까눌레", price: "4,000원", img: "images/choux.jpg", desc: "겉은 카라멜처럼 바삭하고 속은 바닐라 빈 향으로 촉촉" },
+        { name: "피칸 파이", price: "6,800원", img: "images/brioche.jpg", desc: "고소한 피칸이 듬뿍 올라간 묵직한 클래식 아메리칸 파이" },
+        { name: "브릭 바움쿠헨", price: "6,500원", img: "images/croissants.jpg", desc: "성수 붉은 벽돌에서 영감을 받은 촉촉한 겹케이크" },
+        { name: "호두 크랜베리 깜빠뉴", price: "7,800원", img: "images/salt-bread.jpg", desc: "천연 발효종으로 구워 구수하고 씹을수록 담백한 건강빵" }
+      ]
+    },
+    {
+      name: "카페 감자밭", reg: "강원", city: "강원 춘천",
+      sig: "오리지널 감자빵", note: "강원 감자를 굿즈·택배화한 성공 사례",
+      breads: [
+        { name: "오리지널 감자빵", price: "3,300원", img: "images/morning-bread.jpg", desc: "타피오카·쌀가루로 쫀득한 겉피에 춘천 로즈홍 감자소를 가득" },
+        { name: "치즈 감자빵", price: "3,800원", img: "images/bagel-cream.jpg", desc: "담백한 감자소 안에 모짜렐라·체다치즈가 녹아든 고소한 맛" },
+        { name: "마늘 감자빵", price: "3,800원", img: "images/salt-bread.jpg", desc: "알싸하고 향긋한 갈릭 버터 풍미를 더한 별미 감자빵" },
+        { name: "카레 감자빵", price: "3,800원", img: "images/anpan.jpg", desc: "은은한 카레 향이 감자와 어우러져 간식으로 딱 좋은 메뉴" },
+        { name: "서리태 크림 라떼 & 굿즈", price: "6,500원", img: "images/hero-cafe.jpg", desc: "감자빵과 찰떡궁합인 고소한 강원 서리태 크림 음료" }
+      ]
+    },
+    {
+      name: "이성당 본점", reg: "영호남제주", city: "전북 군산",
+      sig: "단팥빵·야채빵", note: "1945년 개업 현존 최고령 빵집",
+      breads: [
+        { name: "단팥빵", price: "2,000원", img: "images/anpan.jpg", desc: "얇은 쌀빵 피에 팥 앙금이 빈틈없이 꽉 찬 이성당의 전설" },
+        { name: "야채빵", price: "2,500원", img: "images/morning-bread.jpg", desc: "아삭한 양배추·양파·당근 샐러드가 한가득 들어간 줄 서는 메뉴" },
+        { name: "생크림 앙금빵", price: "3,200원", img: "images/choux.jpg", desc: "진한 우유 생크림과 단팥 앙금이 반반씩 어우러진 부드러운 맛" },
+        { name: "소보로빵", price: "2,000원", img: "images/salt-bread.jpg", desc: "땅콩 버터 향이 고소하게 퍼지는 바삭한 크럼블 빵" },
+        { name: "밀크셰이크", price: "4,500원", img: "images/hero-cafe.jpg", desc: "단팥빵·야채빵과 함께 먹으면 완벽한 옛날식 진한 밀크셰이크" }
+      ]
+    },
+    {
+      name: "맘모스베이커리", reg: "영호남제주", city: "경북 안동",
+      sig: "크림치즈빵·유자 파운드", note: "1974년 개업, 미쉐린 그린가이드 수록",
+      breads: [
+        { name: "크림치즈빵", price: "3,500원", img: "images/bagel-cream.jpg", desc: "바삭한 소보로 속에 부드러운 크림치즈가 통째로 들어간 명물" },
+        { name: "유자 파운드", price: "18,000원", img: "images/brioche.jpg", desc: "향긋한 유자청이 촉촉하게 배어 있는 선물용 인기 케이크" },
+        { name: "사과 타르트", price: "4,500원", img: "images/pastries.jpg", desc: "경북 사과를 얇게 슬라이스해 구워낸 상큼달콤한 타르트" },
+        { name: "밤식빵", price: "6,500원", img: "images/salt-bread.jpg", desc: "묵직한 무게감만큼 밤이 아낌없이 들어간 아침 식사용 빵" },
+        { name: "생크림 슈", price: "3,000원", img: "images/choux.jpg", desc: "한 입에 톡 터지는 가벼운 커스터드 슈크림" }
+      ]
+    },
+    {
+      name: "옵스 (OPS)", reg: "영호남제주", city: "부산 남천동 외",
+      sig: "슈크림·학원전", note: "부산 대표 제과점",
+      breads: [
+        { name: "슈크림빵", price: "3,300원", img: "images/choux.jpg", desc: "바닐라빈 콕콕 박힌 진한 커스터드 크림이 주먹만 하게 가득" },
+        { name: "학원전", price: "2,200원", img: "images/brioche.jpg", desc: "계란과 꿀로 구워 아이들 영양 간식으로 유명한 카스테라풍 빵" },
+        { name: "명란 바게트", price: "4,500원", img: "images/salt-bread.jpg", desc: "부산의 명물 명란을 바삭한 바게트 위에 듬뿍 올린 별미" },
+        { name: "왕 슈 (대형)", price: "4,800원", img: "images/pastries.jpg", desc: "두 손으로 들고 먹어야 할 만큼 푸짐한 크림 볼륨" },
+        { name: "애플 파이", price: "4,200원", img: "images/croissants.jpg", desc: "바삭한 페스츄리 속에 아삭한 사과 필링이 살아있는 파이" }
+      ]
+    },
+    {
+      name: "우무 / 블루메베이글", reg: "영호남제주", city: "제주 제주시",
+      sig: "우뭇가사리 푸딩·베이글", note: "제주시 빵·디저트 상권 대표",
+      breads: [
+        { name: "제주 커스터드 푸딩", price: "6,800원", img: "images/choux.jpg", desc: "제주 해녀가 채취한 우뭇가사리로 만든 탱글하고 부드러운 푸딩" },
+        { name: "제주 말차 푸딩", price: "6,800원", img: "images/pastries.jpg", desc: "쌉싸름한 제주 녹차의 깊은 풍미가 담긴 시그니처" },
+        { name: "초코 / 얼그레이 푸딩", price: "6,800원", img: "images/hero-cafe.jpg", desc: "선물용 패키지까지 귀여워 제주 여행 필수 기념품" },
+        { name: "제주 감귤 크림치즈 베이글", price: "5,800원", img: "images/bagel-cream.jpg", desc: "상큼한 감귤 잼과 크림치즈가 어우러진 쫀득한 베이글" },
+        { name: "에브리띵 베이글", price: "4,800원", img: "images/bagel-basket.jpg", desc: "참깨·양파·마늘 시즈닝이 듬뿍 올라간 브런치 베이글" }
+      ]
+    }
   ];
+
+  const modal = document.getElementById("bakeryModal");
+  function openBakeryModal(b) {
+    document.getElementById("modalCity").textContent = b.city;
+    document.getElementById("modalTitle").textContent = b.name;
+    document.getElementById("modalSub").textContent = b.note;
+    document.getElementById("modalBreads").innerHTML = b.breads.map((item, idx) => `
+      <div class="bread5-row">
+        <img src="${item.img}" alt="${item.name}">
+        <div>
+          <div class="bread5-name">${idx + 1}. ${item.name}</div>
+          <div class="bread5-price">${item.price}</div>
+          <div class="bread5-desc">${item.desc}</div>
+        </div>
+      </div>
+    `).join("");
+    modal.classList.add("open");
+  }
+  document.getElementById("modalClose").addEventListener("click", () => modal.classList.remove("open"));
+  modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
 
   let currentReg = "all";
   function renderRegions() {
     const list = REGIONAL_BAKERIES.filter(b => currentReg === "all" || b.reg === currentReg);
-    document.getElementById("regGrid").innerHTML = list.map(b => `
-      <article class="reg-card">
+    document.getElementById("regGrid").innerHTML = list.map((b, i) => `
+      <button type="button" class="reg-card" data-bidx="${REGIONAL_BAKERIES.indexOf(b)}">
         <div class="reg-top">
           <h3>${b.name}</h3>
           <span class="reg-city">${b.city}</span>
         </div>
         <div class="reg-sig">대표: ${b.sig}</div>
         <div class="reg-note">${b.note}</div>
-      </article>
+        <span class="reg-more">🥐 유명 빵 5가지 사진 보기 →</span>
+      </button>
     `).join("");
+
+    document.querySelectorAll("[data-bidx]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const b = REGIONAL_BAKERIES[Number(btn.dataset.bidx)];
+        if (b) openBakeryModal(b);
+      });
+    });
   }
   document.querySelectorAll("#regTabs .reg-chip").forEach(btn => {
     btn.addEventListener("click", () => {

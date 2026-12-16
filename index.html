@@ -542,6 +542,76 @@
     font-weight: 700;
   }
 
+  /* Regional Bakery Directory */
+  .reg-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 12px;
+  }
+  .reg-chip {
+    min-height: 38px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .reg-chip.active {
+    background: var(--espresso);
+    border-color: var(--espresso);
+    color: #fff;
+  }
+  .reg-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  @media (min-width: 720px) {
+    .reg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .reg-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    padding: 14px 15px;
+    box-shadow: var(--shadow);
+  }
+  .reg-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 5px;
+  }
+  .reg-top h3 {
+    margin: 0;
+    font-size: 17px;
+  }
+  .reg-city {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    white-space: nowrap;
+  }
+  .reg-sig {
+    font-size: 13.5px;
+    color: var(--ink);
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+  .reg-note {
+    font-size: 12.5px;
+    color: var(--ink-2);
+  }
+
   /* FAQ */
   details {
     background: var(--surface);
@@ -741,6 +811,21 @@
         <h3>전국 데이터 기반 큐레이션</h3>
         <p>전국 유명 베이커리 카페의 인기 트렌드와 수익 구조를 분석해, 가장 만족도 높은 구성을 제안합니다.</p>
       </div>
+    </section>
+
+    <div class="sec-head" id="regions">
+      <h2>지역별 전국 유명 빵집 카테고리</h2>
+      <span>지역을 눌러 골라 보세요</span>
+    </div>
+    <section>
+      <div class="reg-tabs" id="regTabs">
+        <button class="reg-chip active" data-reg="all">전체 (14곳)</button>
+        <button class="reg-chip" data-reg="수도권">서울·경기</button>
+        <button class="reg-chip" data-reg="충청">충청·대전</button>
+        <button class="reg-chip" data-reg="강원">강원</button>
+        <button class="reg-chip" data-reg="영호남제주">영남·호남·제주</button>
+      </div>
+      <div class="reg-grid" id="regGrid"></div>
     </section>
 
     <div class="sec-head">
@@ -952,8 +1037,49 @@
     st.textContent = `✓ ${name}님의 [${method}] 예약이 테스트 접수되었습니다! (실제 결제는 진행되지 않았어요.)`;
   });
 
+  const REGIONAL_BAKERIES = [
+    { name: "런던베이글뮤지엄", reg: "수도권", city: "서울 안국·잠실", sig: "감자치즈·쪽파프레첼 베이글", note: "외국인·오픈런 성지 (연 938억 규모)" },
+    { name: "태극당 본점", reg: "수도권", city: "서울 중구 장충동", sig: "모나카 아이스크림·버터케이크", note: "1945년 개업 서울 대표 노포" },
+    { name: "베통 성수", reg: "수도권", city: "서울 성동구 성수", sig: "버터 소금빵", note: "평일에도 줄 서는 소금빵 명소" },
+    { name: "카페 어니언", reg: "수도권", city: "서울 성수·안국·광장", sig: "팡도르·스페셜티 커피", note: "한옥·폐공장 공간 브랜딩 대표" },
+    { name: "더티트렁크", reg: "수도권", city: "경기 파주", sig: "브런치·아메리칸 베이커리", note: "교외 대형 드라이브 카페 성지" },
+    { name: "성심당 본점·DCC", reg: "충청", city: "대전 중구·유성구", sig: "튀김소보로·부추빵·시루 케이크", note: "1956년 개업, 전국 맛집 주행 1·2위" },
+    { name: "뚜쥬루 빵돌가마마을", reg: "충청", city: "충남 천안", sig: "거북이빵·돌가마 만주", note: "체험형 빵 마을 모델로 급성장" },
+    { name: "베이커리 밤마을", reg: "충청", city: "충남 공주", sig: "공주 밤파이·밤 에끌레어", note: "지역 특산물 답례·선물 수요" },
+    { name: "테라로사", reg: "강원", city: "강원 강릉·경주·성수", sig: "핸드드립·브릭 바움쿠헨", note: "지역 특화 직영 대형 로스터리 카페" },
+    { name: "카페 감자밭", reg: "강원", city: "강원 춘천", sig: "오리지널 감자빵", note: "강원 감자를 굿즈·택배화한 성공 사례" },
+    { name: "이성당 본점", reg: "영호남제주", city: "전북 군산", sig: "단팥빵·야채빵", note: "1945년 개업 현존 최고령 빵집" },
+    { name: "맘모스베이커리", reg: "영호남제주", city: "경북 안동", sig: "크림치즈빵·유자 파운드", note: "1974년 개업, 미쉐린 그린가이드 수록" },
+    { name: "옵스 (OPS)", reg: "영호남제주", city: "부산 남천동 외", sig: "슈크림·학원전", note: "부산 대표 제과점" },
+    { name: "우무 / 블루메베이글", reg: "영호남제주", city: "제주 제주시", sig: "우뭇가사리 푸딩·베이글", note: "제주시 빵·디저트 상권 대표" }
+  ];
+
+  let currentReg = "all";
+  function renderRegions() {
+    const list = REGIONAL_BAKERIES.filter(b => currentReg === "all" || b.reg === currentReg);
+    document.getElementById("regGrid").innerHTML = list.map(b => `
+      <article class="reg-card">
+        <div class="reg-top">
+          <h3>${b.name}</h3>
+          <span class="reg-city">${b.city}</span>
+        </div>
+        <div class="reg-sig">대표: ${b.sig}</div>
+        <div class="reg-note">${b.note}</div>
+      </article>
+    `).join("");
+  }
+  document.querySelectorAll("#regTabs .reg-chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#regTabs .reg-chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      currentReg = btn.dataset.reg;
+      renderRegions();
+    });
+  });
+
   renderMenu();
   renderCart();
+  renderRegions();
 })();
 </script>
 </body>
